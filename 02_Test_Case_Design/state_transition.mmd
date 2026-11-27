@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> TxnInitiated : POST /api/transaction (amount > 0)
+    TxnInitiated --> PendingApproval : TransactionDAO.createTransaction()\ncheckerid = NULL
+
+    PendingApproval --> Approved : POST /api/approve-transaction\n(Authorized Employee)\ncheckerid = PFNO, Balance Updated
+    PendingApproval --> Rejected : POST /api/reject-transaction\n(Employee Session)\nRow DELETED from transactions
+
+    Approved --> [*]
+    Rejected --> [*]
+
+    state AccountLifecycle {
+        [*] --> Created : POST /api/create-account\ninitialDeposit > 0
+        Created --> ActivePositive : Balance > 0
+        ActivePositive --> ZeroBalance : Transfer / Withdrawal\n(amount == balance)
+        ActivePositive --> Overdrawn : Withdrawal Approved\namount > balance [Defect D-01]
+        ZeroBalance --> ActivePositive : Deposit Approved / Transfer In
+        Overdrawn --> ActivePositive : Deposit Approved >= |balance|
+    }
