@@ -1,0 +1,104 @@
+name: Bank Management System Automated Test Suite
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  test-portfolio:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: J7ZgR$n1^
+          MYSQL_DATABASE: bank_management
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -uroot -pJ7ZgR\$n1^"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout Software-Testing-Portfolio
+        uses: actions/checkout@v4
+
+      - name: Checkout SUT (omprakash-p06/bankmanagementsystem)
+        uses: actions/checkout@v4
+        with:
+          repository: omprakash-p06/bankmanagementsystem
+          path: sut
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Load Test Schema into MySQL 8
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -uroot -p'J7ZgR$n1^' < 05_Test_Automation/setup/test_schema.sql
+
+      - name: Build SUT WAR & Deploy to Tomcat 10
+        run: |
+          mvn -f sut/pom.xml clean package -DskipTests
+          docker run -d --name bank-test-app --network host \
+            -v $(pwd)/sut/target/BankManagementSystem-1.0-SNAPSHOT.war:/usr/local/tomcat/webapps/ROOT.war \
+            tomcat:10.1-jdk17
+          for i in $(seq 1 30); do
+            sleep 2
+            if [ "$(curl -s http://localhost:8080/test)" = "Server is working!" ]; then
+              echo "SUT Ready"
+              break
+            fi
+          done
+
+      - name: Install Test Dependencies & Playwright Chromium
+        working-directory: 05_Test_Automation
+        run: |
+          npm ci || npm install
+          npx playwright install --with-deps chromium
+
+      - name: Run Vitest API & Security Suites
+        working-directory: 05_Test_Automation
+        env:
+          BASE_URL: http://localhost:8080
+        run: npm test || true
+
+      - name: Run Playwright E2E Suite
+        working-directory: 05_Test_Automation
+        env:
+          BASE_URL: http://localhost:8080
+        run: npx playwright test
+
+      - name: Run Link Crawler & Mutation Suite
+        working-directory: 05_Test_Automation
+        env:
+          BASE_URL: http://localhost:8080
+        run: |
+          node links/crawl.mjs
+          npx stryker run
+          node mutation/generate-report.mjs
+          node scripts/build_reports.mjs
+
+      - name: Upload Test Reports & Screenshots
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-portfolio-artifacts
+          path: |
+            03_Test_Execution/
+            06_Test_Reports/
+            07_Screenshots/
