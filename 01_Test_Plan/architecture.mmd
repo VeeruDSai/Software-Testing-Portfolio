@@ -1,0 +1,38 @@
+flowchart LR
+    subgraph Client["Static Frontend (src/main/webapp)"]
+        HTML["index.html, login.html, register.html\ndashboard.html, transaction.html, transfer.html\nemployee.html, employee-dashboard.html"]
+        CFG["config.js\n(BASE_URL)"]
+    end
+
+    subgraph Filter["Cross-Cutting Filter (M7)"]
+        AF["AuditFilter (@WebFilter /*)"]
+    end
+
+    subgraph Controllers["Servlets & Spring REST Controllers (M1–M6)"]
+        M1["M1: Customer Auth\n/api/register, /api/login\n/api/password-reset, /api/update-password"]
+        M2["M2: Account Lifecycle\n/api/create-account, /api/dashboard\n/accounts (AccountController)"]
+        M3["M3: Maker-Checker Txns\n/api/transaction, /api/pending-transactions\n/api/approve-transaction, /api/reject-transaction"]
+        M4["M4: Fund Transfers\n/api/transfer (TransferServlet)\n/transfer (AccountController)"]
+        M5["M5: Statements & Interest\n/api/statement, /api/reports/statement\nInterestService"]
+        M6["M6: Employee Portal & RBAC\n/api/employee-login, /api/register-employee\n/api/employee-dashboard"]
+    end
+
+    subgraph Data["DAO & Persistence Layer"]
+        DAO["CustomerDAO, AccountDAO, TransactionDAO\nTransferDAO, EmployeeDAO, AuditDAO"]
+        DB[("MySQL 8\nbank_management")]
+        PDF["iText 7.2.5\nPDF Generator"]
+        SMTP["EmailService\n(Jakarta Mail)"]
+    end
+
+    HTML --> CFG --> AF
+    AF --> M1 & M2 & M3 & M4 & M5 & M6
+    M1 --> DAO
+    M1 --> SMTP
+    M2 --> DAO
+    M3 --> DAO
+    M4 --> DAO
+    M5 --> DAO
+    M5 --> PDF
+    M6 --> DAO
+    AF --> DAO
+    DAO --> DB
