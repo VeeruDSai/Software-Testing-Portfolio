@@ -1,16 +1,15 @@
 # Software Testing Portfolio — Bank Management System
 
-## Student & Academic Details
+## Student & Academic Information
 
-| Field | Details |
-| :--- | :--- |
-| **Student Name** | Veerendra Pandurang Desai |
-| **GitHub** | [VeeruDSai](https://github.com/VeeruDSai) |
-| **Institution** | Ramaiah Institute of Technology (MSRIT), Bengaluru |
-| **Department** | Department of Computer Science and Engineering |
-| **Batch** | 2027 Batch |
-| **Subject** | Software Testing |
-| **System Under Test (SUT)** | [`omprakash-p06/bankmanagementsystem`](https://github.com/omprakash-p06/bankmanagementsystem) (local path: `C:\Projects\bankmanagementsystem`) |
+- **Institution**: Ramaiah Institute of Technology, Bengaluru
+- **Department**: Information Science and Engineering
+- **Subject**: Software Testing (7th Semester, Section "B")
+- **Faculty Guide**: Mrs. Pushpalatha Nidagal
+- **Project Team**:
+  - **Veerendra Desai** ([@VeeruDSai](https://github.com/VeeruDSai) / `veerendra.desai1107@gmail.com`) — `1MS23IS146`
+  - **Vinamra Tiwari** — `1MS23IS148`
+  - **Sudhish Mazumdaar** — `1MS23IS128`
 
 ---
 
