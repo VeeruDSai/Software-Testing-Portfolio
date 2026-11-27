@@ -1,0 +1,27 @@
+{
+  "name": "bms-test-automation",
+  "version": "1.0.0",
+  "description": "Automated API, Security, Concurrency, E2E, Link Crawler, and Mutation Test Harness for Bank Management System",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "test:api": "vitest run api/",
+    "test:security": "vitest run security/",
+    "test:e2e": "playwright test",
+    "test:links": "node links/crawl.mjs",
+    "test:mutation": "stryker run"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@stryker-mutator/core": "^8.6.0",
+    "@stryker-mutator/vitest-runner": "^8.6.0",
+    "axios": "^1.7.9",
+    "axios-cookiejar-support": "^5.0.5",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.11.5",
+    "tough-cookie": "^5.0.0",
+    "vitest": "^2.1.8"
+  }
+}
