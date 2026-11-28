@@ -8,7 +8,7 @@
 - **Faculty Guide**: Mrs. Pushpalatha Nidagal
 - **Project Team**:
   - **Veerendra Desai** ([@VeeruDSai](https://github.com/VeeruDSai) / `veerendra.desai1107@gmail.com`) — `1MS23IS146`
-  - **Vinamra Tiwari** — `1MS23IS148`
+  - **Vinamra Tiwari** ([@Vinamra-Tiwari](https://github.com/Vinamra.Tiwari) / `vinamratiwari@gmail.com`) — `1MS23IS148`
   - **Sudhish Mazumdaar** ([@Sudhish29](https://github.com/Sudhish29) /`sudhishmazumdar@gmail.com`)-`1MS23IS128`
 
 ---
